@@ -60,25 +60,25 @@
     lunch: {
       prompt: '200g grilled chicken breast, 1 cup cooked rice, and a flat white',
       items: [
-        { name: 'Grilled chicken breast (200g)', macros: '62g protein · 0g carbs · 7g fat', kcal: 330 },
-        { name: 'Cooked white rice (1 cup)', macros: '4g protein · 45g carbs · 0.4g fat', kcal: 205 },
-        { name: 'Flat white (whole milk, 240ml)', macros: '6g protein · 9g carbs · 6g fat', kcal: 113 }
+        { name: 'Grilled chicken breast (200g)', macros: '62g protein, 0g carbs, 7g fat', kcal: 330 },
+        { name: 'Cooked white rice (1 cup)', macros: '4g protein, 45g carbs, 0.4g fat', kcal: 205 },
+        { name: 'Flat white (whole milk, 240ml)', macros: '6g protein, 9g carbs, 6g fat', kcal: 113 }
       ]
     },
     breakfast: {
       prompt: '2 scrambled eggs on sourdough toast with half an avocado',
       items: [
-        { name: 'Scrambled eggs (2 large)', macros: '12g protein · 1g carbs · 10g fat', kcal: 148 },
-        { name: 'Sourdough toast (1 slice, 50g)', macros: '4g protein · 24g carbs · 0.6g fat', kcal: 120 },
-        { name: 'Avocado (1/2 medium)', macros: '1.5g protein · 6g carbs · 11g fat', kcal: 120 }
+        { name: 'Scrambled eggs (2 large)', macros: '12g protein, 1g carbs, 10g fat', kcal: 148 },
+        { name: 'Sourdough toast (1 slice, 50g)', macros: '4g protein, 24g carbs, 0.6g fat', kcal: 120 },
+        { name: 'Avocado (1/2 medium)', macros: '1.5g protein, 6g carbs, 11g fat', kcal: 120 }
       ]
     },
     snack: {
       prompt: '170g Greek yogurt, 1 tbsp honey, and 30g roasted almonds',
       items: [
-        { name: 'Plain Greek yogurt (170g)', macros: '17g protein · 6g carbs · 0.7g fat', kcal: 100 },
-        { name: 'Honey (1 tbsp)', macros: '0g protein · 17g carbs · 0g fat', kcal: 64 },
-        { name: 'Roasted almonds (30g)', macros: '6g protein · 6g carbs · 15g fat', kcal: 174 }
+        { name: 'Plain Greek yogurt (170g)', macros: '17g protein, 6g carbs, 0.7g fat', kcal: 100 },
+        { name: 'Honey (1 tbsp)', macros: '0g protein, 17g carbs, 0g fat', kcal: 64 },
+        { name: 'Roasted almonds (30g)', macros: '6g protein, 6g carbs, 15g fat', kcal: 174 }
       ]
     }
   };
