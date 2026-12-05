@@ -47,6 +47,8 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <div class="top-fade-blur" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand-link" href="#top" aria-label="Chompmunk home">
@@ -66,7 +68,8 @@
         >
       </a>
 
-      <nav class="primary-nav" aria-label="Primary navigation">
+      <nav class="primary-nav liquid-glass" aria-label="Primary navigation">
+        <span class="nav-glass-indicator" aria-hidden="true"></span>
         <a href="#screens">Screens</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#features">Features</a>
@@ -75,7 +78,8 @@
       </nav>
 
       <div class="header-actions">
-        <div class="theme-switcher" role="group" aria-label="Color theme">
+        <div class="theme-switcher" role="group" aria-label="Color theme" data-active-index="0">
+          <span class="theme-thumb" aria-hidden="true"></span>
           <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button>
           <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
         </div>
@@ -86,7 +90,7 @@
 
         <button
           type="button"
-          class="menu-toggle"
+          class="menu-toggle liquid-glass"
           id="menu-toggle"
           aria-expanded="false"
           aria-controls="mobile-drawer"
@@ -101,7 +105,7 @@
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer liquid-glass" id="mobile-drawer" hidden>
       <nav class="mobile-nav container" aria-label="Mobile navigation">
         <a href="#screens">Screens</a>
         <a href="#how-it-works">How It Works</a>
@@ -109,7 +113,8 @@
         <a href="#privacy">Privacy</a>
         <a href="#get-started">Get Started</a>
         <div class="mobile-drawer-footer">
-          <div class="theme-switcher theme-switcher--mobile" role="group" aria-label="Color theme">
+          <div class="theme-switcher theme-switcher--mobile" role="group" aria-label="Color theme" data-active-index="0">
+            <span class="theme-thumb" aria-hidden="true"></span>
             <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button>
             <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
           </div>
@@ -187,7 +192,7 @@
               <button type="button" class="preset-chip" data-preset="snack">Greek yogurt &amp; almonds</button>
             </div>
 
-            <div class="prompt-bar-preview">
+            <div class="prompt-bar-preview liquid-glass liquid-glass--emphasized">
               <span class="prompt-bar-label">You type</span>
               <p class="prompt-bar-text" id="demo-prompt-text">200g grilled chicken breast, 1 cup cooked rice, and a flat white</p>
             </div>

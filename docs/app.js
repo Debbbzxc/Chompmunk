@@ -113,6 +113,10 @@
       themeMeta.setAttribute('content', resolved === 'dark' ? '#15141E' : '#D48814');
     }
 
+    document.querySelectorAll('.theme-switcher').forEach(function (switcher) {
+      switcher.setAttribute('data-active-index', resolved === 'dark' ? '1' : '0');
+    });
+
     document.querySelectorAll('.theme-btn').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === resolved ? 'true' : 'false');
     });
@@ -230,8 +234,71 @@
     }
   }
 
+  function initNavScrollSpy() {
+    var nav = document.querySelector('.primary-nav');
+    var indicator = nav ? nav.querySelector('.nav-glass-indicator') : null;
+    if (!nav || !indicator) return;
+
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var sections = links
+      .map(function (link) {
+        var id = link.getAttribute('href').slice(1);
+        return { link: link, el: id ? document.getElementById(id) : null };
+      })
+      .filter(function (entry) { return !!entry.el; });
+
+    var activeLink = null;
+
+    function moveIndicator(link) {
+      activeLink = link;
+      links.forEach(function (item) {
+        item.classList.toggle('is-current', item === link);
+      });
+      if (!link) {
+        nav.classList.remove('has-active');
+        indicator.style.setProperty('--ind-w', '0px');
+        return;
+      }
+      nav.classList.add('has-active');
+      indicator.style.setProperty('--ind-x', link.offsetLeft + 'px');
+      indicator.style.setProperty('--ind-w', link.offsetWidth + 'px');
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        moveIndicator(link);
+      });
+    });
+
+    if ('IntersectionObserver' in window && sections.length) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var match = sections.find(function (s) { return s.el === entry.target; });
+              if (match) moveIndicator(match.link);
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach(function (s) { observer.observe(s.el); });
+    }
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY < 160) {
+        moveIndicator(null);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (activeLink) moveIndicator(activeLink);
+    });
+  }
+
   function init() {
     applyTheme(getInitialTheme(), false);
+    initNavScrollSpy();
 
     document.querySelectorAll('.theme-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
