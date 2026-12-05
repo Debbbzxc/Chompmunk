@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Chompmunk logo</title><g transform="translate(-27.08 -27.47) scale(1.198)">
+  <title id="title">Chompmunk logo — Chomp Ring (Small-Size Cut 16-24px)</title>
+  <g id="symbol">
+    <!-- Small-size optical cut: enlarged eye (r=13) and morsel (r=20) for 16-24px crispness -->
+    <path fill="#D48814" fill-rule="evenodd" d="
+      M 119 48
+      C 127 48 133 49 138 51
+      C 145 32 161 24 177 32
+      C 191 40 194 58 183 73
+      C 186 77 188 80 190.4 84.7
+      A 23 23 0 0 1 152.8 111.1
+      A 40 40 0 1 0 152.8 156.9
+      A 23 23 0 0 1 190.4 183.3
+      A 86 86 0 1 1 59 79
+      C 53 75 49 70 47 64
+      C 41 46 51 30 69 28
+      C 85 26 99 36 103 51
+      C 108 49 113 48 119 48 Z
+
+      M 141 65 A 13 13 0 1 0 141 91 A 13 13 0 1 0 141 65 Z
+    "/>
+    <circle cx="212" cy="134" r="20" fill="#4B9634"/>
+  </g>
+</g></svg>

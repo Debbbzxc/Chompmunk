@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Chompmunk horizontal lockup (Dark Surface)</title>
+  <g id="symbol">
+    <path fill="#F2B441" fill-rule="evenodd" d="
+      M 119 48
+      C 127 48 133 49 138 51
+      C 145 32 161 24 177 32
+      C 191 40 194 58 183 73
+      C 186 77 188 80 190.4 84.7
+      A 23 23 0 0 1 152.8 111.1
+      A 40 40 0 1 0 152.8 156.9
+      A 23 23 0 0 1 190.4 183.3
+      A 86 86 0 1 1 59 79
+      C 53 75 49 70 47 64
+      C 41 46 51 30 69 28
+      C 85 26 99 36 103 51
+      C 108 49 113 48 119 48 Z
+
+      M 141 67 A 11 11 0 1 0 141 89 A 11 11 0 1 0 141 67 Z
+    "/>
+    <circle cx="211" cy="134" r="18" fill="#7CD957"/>
+  </g>
+  <g id="wordmark">
+    <text x="276" y="160" fill="#F7F5FA"
+          font-family="'Nunito', 'Quicksand', 'Segoe UI', 'Arial Rounded MT Bold', sans-serif"
+          font-size="96" font-weight="800" letter-spacing="-2">Chompmunk</text>
+  </g>
+</svg>

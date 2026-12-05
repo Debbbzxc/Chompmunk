@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-resolved-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chompmunk — Simple AI Calorie &amp; Weight Tracker for Android</title>
+  <meta name="description" content="Just type what you ate in plain English. Track calories and weight offline on Android with no subscriptions, no ads, and full privacy.">
+  <meta name="theme-color" content="#D48814">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chompmunk — Simple AI Calorie &amp; Weight Tracker">
+  <meta property="og:description" content="Just type what you ate in plain English. Track calories &amp; weight offline on Android with zero subscriptions.">
+  <meta property="og:url" content="https://debbbzxc.github.io/Chompmunk/">
+  <meta property="og:image" content="https://debbbzxc.github.io/Chompmunk/assets/screenshots/dashboard-light.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Relative icons & manifest for GitHub Pages subpath (/Chompmunk/) -->
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- Pre-paint theme resolution (Light or Dark only) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('chompmunk-theme');
+        var resolved;
+        if (saved === 'light' || saved === 'dark') {
+          resolved = saved;
+        } else {
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          resolved = prefersDark ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-resolved-theme', resolved);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-resolved-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="Chompmunk home">
+        <img
+          class="brand-logo brand-logo--light"
+          src="./assets/brand/chompmunk-horizontal-color.svg"
+          alt="Chompmunk"
+          width="172"
+          height="48"
+        >
+        <img
+          class="brand-logo brand-logo--dark"
+          src="./assets/brand/chompmunk-horizontal-dark.svg"
+          alt="Chompmunk"
+          width="172"
+          height="48"
+        >
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#screens">Screens</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#get-started">Get Started</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
+          Download
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav container" aria-label="Mobile navigation">
+        <a href="#screens">Screens</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#get-started">Get Started</a>
+        <div class="mobile-drawer-footer">
+          <div class="theme-switcher theme-switcher--mobile" role="group" aria-label="Color theme">
+            <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/Debbbzxc/Chompmunk/releases/latest">Download for Android</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Just type what you ate. Chompmunk counts the rest.</h1>
+          <p class="hero-lead">
+            Describe your meal in plain English, check the calorie breakdown, and track your weight offline on Android—with zero monthly subscriptions, no ads, and complete control over your data.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              Download for Android
+            </a>
+            <a class="btn btn-secondary" href="#get-started">
+              See how to install
+            </a>
+          </div>
+
+          <dl class="hero-specs" aria-label="App highlights">
+            <div>
+              <dt>Free &amp; open</dt>
+              <dd>No subscriptions or ads</dd>
+            </div>
+            <div>
+              <dt>Works offline</dt>
+              <dd>Log meals anywhere</dd>
+            </div>
+            <div>
+              <dt>Private by default</dt>
+              <dd>Saved on your phone first</dd>
+            </div>
+            <div>
+              <dt>Android 8.0+</dt>
+              <dd>Fast, lightweight app</dd>
+            </div>
+          </dl>
+
+          <!-- Interactive plain-English parser preview -->
+          <div class="parser-demo" aria-labelledby="parser-demo-heading">
+            <div class="parser-demo-top">
+              <div>
+                <p class="parser-demo-title" id="parser-demo-heading">Try typing a meal</p>
+                <p class="parser-demo-note">Interactive sample — click a meal or remove an item</p>
+              </div>
+              <div class="ring-readout" aria-live="polite">
+                <svg class="mini-ring" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+                  <circle class="mini-ring-track" cx="32" cy="32" r="25"></circle>
+                  <circle class="mini-ring-fill" id="demo-ring-fill" cx="32" cy="32" r="25"></circle>
+                </svg>
+                <div class="ring-readout-text">
+                  <span class="ring-kcal" id="demo-total-kcal">648 kcal</span>
+                  <span class="ring-target">of 2,150 kcal daily goal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="prompt-presets" role="group" aria-label="Sample meal prompts">
+              <button type="button" class="preset-chip is-active" data-preset="lunch">Chicken, rice &amp; flat white</button>
+              <button type="button" class="preset-chip" data-preset="breakfast">Eggs &amp; avocado sourdough</button>
+              <button type="button" class="preset-chip" data-preset="snack">Greek yogurt &amp; almonds</button>
+            </div>
+
+            <div class="prompt-bar-preview">
+              <span class="prompt-bar-label">You type</span>
+              <p class="prompt-bar-text" id="demo-prompt-text">200g grilled chicken breast, 1 cup cooked rice, and a flat white</p>
+            </div>
+
+            <ul class="parsed-items-list" id="demo-items-list" aria-label="Parsed meal items"></ul>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <figure class="device-showcase">
+            <div class="phone-bezel">
+              <img
+                class="app-screen theme-img"
+                data-light="./assets/screenshots/dashboard-light.png"
+                data-dark="./assets/screenshots/dashboard-dark.png"
+                src="./assets/screenshots/dashboard-light.png"
+                alt="Chompmunk Today screen showing your daily calorie ring, logged meals, and quick meal box"
+                width="1080"
+                height="2400"
+              >
+            </div>
+            <figcaption class="device-caption">
+              Today screen — switches live with the Light / Dark toggle above
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Screens -->
+    <section class="screens-section" id="screens">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Calm, clear screens made for quick daily check-ins</h2>
+          <p class="section-subtitle">
+            No cluttered food databases or noisy social feeds. See today&rsquo;s meals, your weekly rhythm, and your weight trend at a glance.
+          </p>
+        </div>
+
+        <div class="screens-layout">
+          <div class="screen-tabs" role="tablist" aria-label="Chompmunk app screens">
+            <button
+              type="button"
+              class="screen-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="screen-panel"
+              data-screen="today"
+            >
+              <span class="screen-tab-title">Today</span>
+              <span class="screen-tab-desc">See calories left for the day, check off meals, and type what you ate in the bottom bar.</span>
+            </button>
+
+            <button
+              type="button"
+              class="screen-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-panel"
+              data-screen="calories"
+            >
+              <span class="screen-tab-title">Weekly Progress</span>
+              <span class="screen-tab-desc">View the last 7 days side by side against your daily goal so patterns are easy to spot.</span>
+            </button>
+
+            <button
+              type="button"
+              class="screen-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-panel"
+              data-screen="weight"
+            >
+              <span class="screen-tab-title">Weight Trend</span>
+              <span class="screen-tab-desc">Log weigh-ins in kg or lbs and follow your progress smoothly over weeks and months.</span>
+            </button>
+
+            <button
+              type="button"
+              class="screen-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="screen-panel"
+              data-screen="settings"
+            >
+              <span class="screen-tab-title">Settings</span>
+              <span class="screen-tab-desc">Pick Light or Dark mode, add your free Google AI key, update your goal, or save a backup.</span>
+            </button>
+          </div>
+
+          <div class="screen-stage" id="screen-panel" role="tabpanel" aria-live="polite">
+            <div class="screen-stage-frame">
+              <div class="phone-bezel phone-bezel--stage">
+                <img
+                  id="active-screen-img"
+                  class="app-screen"
+                  src="./assets/screenshots/dashboard-light.png"
+                  alt="Chompmunk Today screen screenshot"
+                  width="1080"
+                  height="2400"
+                >
+              </div>
+            </div>
+            <div class="screen-stage-meta">
+              <h3 id="active-screen-heading">Today</h3>
+              <p id="active-screen-copy">
+                See how many calories you have left on the ring, tap any meal to tweak portions or calories, swipe to remove with undo, or type a new meal at the bottom.
+              </p>
+              <ul class="screen-highlights" id="active-screen-points">
+                <li>Clean numbers line up neatly as you log breakfast, lunch, and dinner</li>
+                <li>Review and edit AI suggestions before anything is added to your day</li>
+                <li>Works without internet so you can log anywhere, even on a flight</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="workflow-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">From plain sentence to saved log in three steps</h2>
+          <p class="section-subtitle">
+            Skip tedious barcode scanning and endless search lists. You stay in charge of every item before it counts toward your day.
+          </p>
+        </div>
+
+        <ol class="workflow-steps">
+          <li class="workflow-step">
+            <span class="step-index">1</span>
+            <div class="step-body">
+              <h3>Type what you ate</h3>
+              <p>
+                Write naturally in the bottom box—for example, <em>&ldquo;200g grilled chicken breast, 1 cup cooked rice, and a flat white&rdquo;</em>.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="step-index">2</span>
+            <div class="step-body">
+              <h3>Check and tweak</h3>
+              <p>
+                Chompmunk asks Google Gemini (using your own free key) to break the meal into items and calories, which you can edit or remove before saving.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="step-index">3</span>
+            <div class="step-body">
+              <h3>Watch your progress</h3>
+              <p>
+                Saved meals update your daily ring right away—even offline—and automatically roll into your 7-day chart and weight trend.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Everything you need, without the paywall</h2>
+          <p class="section-subtitle">
+            Built as a native Android app that stays fast, respects your preferences, and never locks your history behind a monthly plan.
+          </p>
+        </div>
+
+        <div class="feature-mosaic">
+          <article class="feature-panel feature-panel--wide feature-panel--warm">
+            <div>
+              <div class="feature-head">
+                <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"></path>
+                  <path d="M5 19h14"></path>
+                </svg>
+                <h3>Log meals in everyday words</h3>
+              </div>
+              <p>
+                Connect your own free Google Gemini key in Settings—there is no middleman server and no subscription fee. Just describe a home-cooked plate, coffee order, or snack and let Chompmunk estimate the items for you to confirm.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-head">
+              <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <h3>Easy manual edits</h3>
+            </div>
+            <p>
+              Adjust calories or portions before saving, add quick entries manually with <code>+</code>, tap any meal to update it later, or swipe to delete with a quick undo option.
+            </p>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-head">
+              <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <h3>Goals tailored to you</h3>
+            </div>
+            <p>
+              Quick setup calculates a realistic daily calorie target for <strong>Lose</strong>, <strong>Maintain</strong>, or <strong>Gain</strong> in kg or lbs—and you can recalculate it anytime in Settings.
+            </p>
+          </article>
+
+          <article class="feature-panel feature-panel--tall">
+            <div>
+              <div class="feature-head">
+                <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <path d="M3 10h18"></path>
+                  <path d="M9 15h6"></path>
+                </svg>
+                <h3>Friendly, distraction-free look</h3>
+              </div>
+              <p>
+                Built around the <strong>Chomp Ring</strong> mark with clean Light and Dark themes, gentle glass-style navigation, and an expressive Chompmunk mascot that respects Android&rsquo;s <em>Reduce Motion</em> setting.
+              </p>
+            </div>
+            <div class="brand-mark-showcase" aria-hidden="true">
+              <img
+                class="brand-symbol brand-symbol--light"
+                src="./assets/brand/chompmunk-symbol-color.svg"
+                alt=""
+                width="64"
+                height="64"
+              >
+              <img
+                class="brand-symbol brand-symbol--dark"
+                src="./assets/brand/chompmunk-symbol-dark.svg"
+                alt=""
+                width="64"
+                height="64"
+              >
+              <div class="brand-mark-caption">
+                <span>Chomp Ring</span>
+                <span>Warm Caramel &amp; Lettuce palette</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-head">
+              <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+              <h3>Offline-first, optional sync</h3>
+            </div>
+            <p>
+              Use Chompmunk completely offline with zero account required. Want your meals on a second phone? Sign in with Google or verified email to turn on cloud sync whenever you like.
+            </p>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-head">
+              <svg class="feature-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M8 13h8"></path>
+                <path d="M8 17h5"></path>
+              </svg>
+              <h3>Backups you can take anywhere</h3>
+            </div>
+            <p>
+              Export or restore your full meal and weight log anytime as a standard spreadsheet (CSV) or JSON file, or load sample data to try out the charts right away.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy-section" id="privacy">
+      <div class="container">
+        <div class="privacy-header">
+          <div>
+            <h2 class="section-title">Your meals and API key stay yours</h2>
+            <p class="section-subtitle">
+              Chompmunk never sells your data, shows ads, or sends your meals through our own servers. Everything stays on your device unless you choose to sync it.
+            </p>
+          </div>
+        </div>
+
+        <div class="privacy-summary-grid">
+          <div class="privacy-card">
+            <h3>Saved on your phone first</h3>
+            <p>Your food diary and weight entries live locally on your Android device—no account needed to get started.</p>
+          </div>
+          <div class="privacy-card">
+            <h3>Your Gemini key stays locked</h3>
+            <p>Your API key is encrypted on-device inside Android&rsquo;s secure keystore and talks straight to Google Gemini.</p>
+          </div>
+          <div class="privacy-card">
+            <h3>Optional private sync</h3>
+            <p>If you turn on cloud sync, only your verified account can read or write your records—including passphrase-locked key sync.</p>
+          </div>
+          <div class="privacy-card">
+            <h3>No accidental backups</h3>
+            <p>Sensitive local secrets are excluded from Android Auto Backup and stripped from public release builds.</p>
+          </div>
+        </div>
+
+        <details class="tech-disclosure tech-disclosure--dark">
+          <summary class="tech-disclosure-summary">
+            <span>View technical security details</span>
+            <svg class="disclosure-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+
+          <div class="tech-disclosure-body">
+            <div class="security-table-wrap">
+              <table class="security-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Protection</th>
+                    <th scope="col">Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Encrypted local API key</th>
+                    <td>Your Gemini API key is encrypted at rest using Android Keystore (<code>AES-256-GCM</code>).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Zero-knowledge key sync</th>
+                    <td>Optional cross-device key sync encrypts your key on-device with your passphrase (<code>PBKDF2WithHmacSHA256</code> + <code>AES-256-GCM</code>) before it ever leaves the device.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Strict cloud isolation</th>
+                    <td><code>firestore.rules</code> enforces verified-email, owner-only access and field-level schema validation.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">No accidental key leaks</th>
+                    <td>Local data is excluded from Android Auto Backup and device transfer, and release builds strip <code>BuildConfig.GEMINI_API_KEY</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="disclosure-link-row">
+              <a class="btn btn-privacy-link" href="https://github.com/Debbbzxc/Chompmunk/blob/main/firestore.rules">
+                Inspect firestore.rules on GitHub
+              </a>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Get Started -->
+    <section class="quickstart-section" id="get-started">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Get started in under two minutes</h2>
+          <p class="section-subtitle">
+            Install the app on any Android 8.0+ phone, paste a free Google Gemini key, and log your first meal.
+          </p>
+        </div>
+
+        <div class="quickstart-steps">
+          <div class="qs-item">
+            <span class="qs-badge">1</span>
+            <div>
+              <h3>Download &amp; install the Android app</h3>
+              <p>
+                Tap <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">Download the latest APK on GitHub</a>, then open the downloaded <code>.apk</code> file on your Android phone (allow installs from your browser if Android asks once).
+              </p>
+            </div>
+          </div>
+
+          <div class="qs-item">
+            <span class="qs-badge">2</span>
+            <div>
+              <h3>Connect your free Google Gemini key</h3>
+              <p>
+                Create a free key in <a href="https://aistudio.google.com/app/api-keys">Google AI Studio</a>, then open <strong>Settings &rarr; Gemini AI</strong> in Chompmunk and paste it in. Want step-by-step screenshots? Read our <a href="https://github.com/Debbbzxc/Chompmunk/blob/main/GEMINI_API_KEY_GUIDE.md">Gemini API Key Guide</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="qs-item">
+            <span class="qs-badge">3</span>
+            <div>
+              <h3>Pick your goal &amp; log your first meal</h3>
+              <p>
+                Follow the short welcome screen to set your daily calorie target, then type what you ate—or import sample meals in <strong>Settings &rarr; Cloud Sync &amp; Backup</strong> to explore right away.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <details class="tech-disclosure">
+          <summary class="tech-disclosure-summary">
+            <span>For developers &amp; power users (Obtainium, build from source &amp; tech stack)</span>
+            <svg class="disclosure-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+
+          <div class="tech-disclosure-body">
+            <div class="dev-grid">
+              <div class="dev-links-col">
+                <div class="dev-card">
+                  <h3>Automatic updates &amp; sample data</h3>
+                  <ul class="dev-link-list">
+                    <li>
+                      <strong>Obtainium:</strong>
+                      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk">Add Chompmunk to Obtainium</a> for automatic GitHub release tracking.
+                    </li>
+                    <li>
+                      <strong>Sample datasets:</strong>
+                      Download <a href="https://github.com/Debbbzxc/Chompmunk/blob/main/seed/chompmunk-seed.json"><code>chompmunk-seed.json</code></a> or <a href="https://github.com/Debbbzxc/Chompmunk/blob/main/seed/chompmunk-seed.csv"><code>chompmunk-seed.csv</code></a> and import under <strong>Settings &rarr; Cloud Sync &amp; Backup</strong>.
+                    </li>
+                    <li>
+                      <strong>AI &amp; Nutrition Engine:</strong>
+                      Direct REST calls to <code>generativelanguage.googleapis.com</code> defaulting to <code>gemini-3.5-flash-lite</code> (switchable anytime), paired with Mifflin-St Jeor BMR/TDEE calculations.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="stack-strip" aria-label="Technical stack">
+                  <h3>Tech stack</h3>
+                  <dl class="stack-list">
+                    <div>
+                      <dt>Language &amp; UI</dt>
+                      <dd>Kotlin 2.1.0, Jetpack Compose BOM 2024.12.01, Material 3, Haze 1.5.2</dd>
+                    </div>
+                    <div>
+                      <dt>Local Storage &amp; Crypto</dt>
+                      <dd>Room 2.6.1 (KSP), DataStore Preferences 1.1.1, Android Keystore (AES-256-GCM)</dd>
+                    </div>
+                    <div>
+                      <dt>AI &amp; Cloud</dt>
+                      <dd>Google Gemini REST API, Firebase BOM 33.7.0 (Auth, Firestore), Credential Manager 1.3.0</dd>
+                    </div>
+                    <div>
+                      <dt>Platform Target</dt>
+                      <dd>Min SDK 26 (Android 8.0) &middot; Target &amp; Compile SDK 35 (Android 15) &middot; AGP 8.7.3</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <aside class="build-panel" aria-label="Build from source commands">
+                <div class="build-panel-header">
+                  <h3>Build from source</h3>
+                  <button type="button" class="copy-btn" id="copy-clone-btn" data-copy="git clone https://github.com/Debbbzxc/Chompmunk.git && cd Chompmunk && ./gradlew assembleDebug">
+                    Copy commands
+                  </button>
+                </div>
+                <pre class="code-block"><code>git clone https://github.com/Debbbzxc/Chompmunk.git
+cd Chompmunk
+./gradlew assembleDebug
+./gradlew testDebugUnitTest</code></pre>
+                <p class="build-panel-note">
+                  Requires Android Studio (Ladybug+) or JDK 17 + Android SDK 35. Firebase <code>google-services.json</code> is optional: if omitted, Gradle skips the Google Services plugin so local debug builds still succeed.
+                </p>
+                <p class="build-panel-repo">
+                  <a href="https://github.com/Debbbzxc/Chompmunk">Browse full source code on GitHub</a>
+                </p>
+              </aside>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          class="brand-logo brand-logo--light"
+          src="./assets/brand/chompmunk-horizontal-color.svg"
+          alt="Chompmunk"
+          width="150"
+          height="42"
+        >
+        <img
+          class="brand-logo brand-logo--dark"
+          src="./assets/brand/chompmunk-horizontal-dark.svg"
+          alt="Chompmunk"
+          width="150"
+          height="42"
+        >
+        <p class="footer-tagline">Plain-English calorie &amp; weight tracking for Android.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">Download</a>
+        <a href="https://github.com/Debbbzxc/Chompmunk/blob/main/GEMINI_API_KEY_GUIDE.md">Setup Guide</a>
+        <a href="https://github.com/Debbbzxc/Chompmunk">GitHub Repository</a>
+        <a href="https://github.com/Debbbzxc/Chompmunk/blob/main/firestore.rules">Privacy Rules</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
